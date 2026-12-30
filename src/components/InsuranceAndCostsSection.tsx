@@ -47,11 +47,11 @@ const VERIFICATION_LINKS = [
   },
   {
     id: 'liens',
-    url: 'https://ica.justice.gov.il/',
+    url: 'https://www.gov.il/he/service/pawn_perusal',
     titleHe: 'רשם המשכונות (משרד המשפטים)',
     titleEn: 'Liens & Pledges Registry',
-    descHe: 'בדיקת משכונים ושעבודים לפני רכישת רכב יד שנייה.',
-    descEn: 'Verify financial liens and pledges before buying a used vehicle.',
+    descHe: 'בדיקת משכונים ושעבודים על רכב לפני קנייה (בחרו "עיון במשכון" ← הזדהות לאומית ← חיפוש לפי מספר רכב).',
+    descEn: 'Official vehicle pledges/liens check before buying (choose "Pledge Perusal" → National ID login → search by license plate).',
   },
 ];
 

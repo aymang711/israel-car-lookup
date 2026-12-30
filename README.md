@@ -17,7 +17,7 @@ A bilingual **Hebrew (RTL) / English (LTR)** React + Vite + TypeScript web appli
   - [Har HaBituach (`harb.cma.gov.il`)](https://harb.cma.gov.il/)
   - [INFOCAR Claims History (`infocar.co.il`)](https://infocar.co.il/)
   - [Israel Police Stolen Vehicle Check](https://www.gov.il/he/service/licence_plate_stolen_vehicle_identification)
-  - [Liens & Pledges Registry (`ica.justice.gov.il`)](https://ica.justice.gov.il/)
+  - [Liens & Pledges Registry (`gov.il/he/service/pawn_perusal`)](https://www.gov.il/he/service/pawn_perusal)
 - **VIN / Chassis Decoder** — Normalizes VIN across registries (`misgeret` / `shilda` / `mispar_shilda`), decodes WMI manufacturer/country, model year, and North American check digit locally via ISO 3779/3780, and merges extended fields from NHTSA vPIC when available.
 - **Side-by-Side Comparison** — Pin up to 2 vehicles and compare specs, MSRP, license fee, safety tier, hands, mileage, test expiry, and recalls inside a native `<dialog>` modal.
 - **Accessible & Modern UX** — Bilingual Hebrew (RTL) / English (LTR) using CSS logical properties, Light/Dark mode, shareable `?plate=` URLs, print stylesheet, recent search history in `localStorage`, and verified quick-try sample plates.
