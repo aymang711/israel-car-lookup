@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light;
+
+  /* Swiss Automotive Registry palette — Light first */
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f0f2f5;
+  --surface-plate: #facc15;
+  --surface-plate-ink: #0f172a;
+  --plate-blue: #1d4ed8;
+
+  --ink: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-ink: #ffffff;
+
+  --ok: #15803d;
+  --ok-soft: #f0fdf4;
+  --ok-border: #bbf7d0;
+
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --warn-border: #fde68a;
+
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+
+  --info: #0369a1;
+  --info-soft: #f0f9ff;
+  --info-border: #bae6fd;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 20px -6px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 16px 36px -12px rgba(15, 23, 42, 0.16);
+
+  --font-he: 'Heebo', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-en: 'Inter', 'Heebo', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --container-max: 72rem;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-elevated: #1c222b;
+  --surface-muted: #21262d;
+  --surface-plate: #eab308;
+  --surface-plate-ink: #0f172a;
+  --plate-blue: #1e40af;
+
+  --ink: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+
+  --border: #2a313c;
+  --border-strong: #3d4654;
+
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: #17253a;
+  --accent-ink: #ffffff;
+
+  --ok: #4ade80;
+  --ok-soft: #112a1d;
+  --ok-border: #1e4d33;
+
+  --warn: #fbbf24;
+  --warn-soft: #2c210b;
+  --warn-border: #5c4314;
+
+  --danger: #f87171;
+  --danger-soft: #2f1414;
+  --danger-border: #632323;
+
+  --info: #38bdf8;
+  --info-soft: #0e2636;
+  --info-border: #1c4a66;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+}
