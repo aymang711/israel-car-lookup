@@ -280,7 +280,7 @@ export function InsuranceAndCostsSection({ report, t, lang }: InsuranceAndCostsS
       </div>
 
       {/* Official Verification Hub */}
-      <div className="hub-box">
+      <div id="insurance-hub" className="hub-box">
         <h3 style={{ fontSize: '1.05rem', fontWeight: 800, marginBlockEnd: '0.625rem' }}>
           {t.hubTitle}
         </h3>

@@ -1629,6 +1629,411 @@ dialog.compare-dialog::backdrop {
   text-align: center;
 }
 
+.footer-seo-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  margin-block-end: 0.75rem;
+}
+
+.footer-seo-links a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-seo-links a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* WhatsApp share button */
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: 2.375rem;
+  padding-inline: 0.95rem;
+  padding-block: 0.45rem;
+  border-radius: var(--radius-md);
+  border: 1px solid #15803d;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-whatsapp:hover {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.btn-whatsapp:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 2px;
+}
+
+/* Buyer Confidence Progress Ring (Modern Web Guidance) */
+@property --value {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.progress-ring-wrapper {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 118px;
+  block-size: 118px;
+}
+
+progress.progress-ring {
+  --size: 118px;
+  --thickness: 12px;
+  --track-color: var(--border);
+  --fill-color: var(--ok);
+  inline-size: var(--size);
+  block-size: var(--size);
+  appearance: none;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--fill-color) calc(var(--value) * 1%),
+    var(--track-color) 0
+  );
+  background-clip: border-area;
+  border: var(--thickness) solid transparent;
+  background-origin: border-box;
+  transition: --value 0s ease-in-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  progress.progress-ring {
+    transition-duration: 0.45s;
+  }
+}
+
+progress.progress-ring.good {
+  --fill-color: var(--ok);
+}
+
+progress.progress-ring.caution {
+  --fill-color: var(--warn);
+}
+
+progress.progress-ring.risk {
+  --fill-color: var(--danger);
+}
+
+progress.progress-ring::-webkit-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.progress-ring::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+
+progress.progress-ring::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.progress-ring::slider-fill {
+  display: none;
+  background: none;
+}
+
+@supports not (background-clip: border-area) {
+  progress.progress-ring {
+    mask-image: radial-gradient(
+      transparent calc(50% - var(--thickness)),
+      black calc(50% - var(--thickness) + 0.5px)
+    );
+    border: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  progress.progress-ring {
+    forced-color-adjust: none;
+    --fill-color: CanvasText;
+    --track-color: Canvas;
+  }
+}
+
+.progress-ring-content {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  direction: ltr;
+}
+
+.ring-score {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.ring-max {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-block-start: 0.15rem;
+}
+
+/* Buyer Confidence Card */
+.buyer-confidence-card.good {
+  border-color: var(--ok-border);
+}
+
+.buyer-confidence-card.caution {
+  border-color: var(--warn-border);
+}
+
+.buyer-confidence-card.risk {
+  border-color: var(--danger-border);
+}
+
+.confidence-layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.confidence-ring-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  flex: 0 0 auto;
+  margin-inline: auto;
+}
+
+.confidence-body {
+  flex: 1 1 20rem;
+  min-inline-size: 0;
+}
+
+.confidence-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.875rem;
+}
+
+.confidence-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.confidence-group-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.confidence-group-title.danger { color: var(--danger); }
+.confidence-group-title.warning { color: var(--warn); }
+.confidence-group-title.positive { color: var(--ok); }
+.confidence-group-title.info { color: var(--info); }
+
+.confidence-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+.confidence-item svg {
+  flex-shrink: 0;
+  margin-block-start: 0.15rem;
+}
+
+.confidence-item.danger {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+}
+.confidence-item.danger svg { color: var(--danger); }
+
+.confidence-item.warning {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+}
+.confidence-item.warning svg { color: var(--warn); }
+
+.confidence-item.positive {
+  background: var(--ok-soft);
+  border-color: var(--ok-border);
+}
+.confidence-item.positive svg { color: var(--ok); }
+
+.confidence-item.info {
+  background: var(--info-soft);
+  border-color: var(--info-border);
+}
+.confidence-item.info svg { color: var(--info); }
+
+.confidence-item-title {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.confidence-item-desc {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  margin-block-start: 0.1rem;
+}
+
+.confidence-footer {
+  margin-block-start: 1rem;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.confidence-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* SEO Landing & FAQ Section */
+.seo-landing {
+  max-inline-size: 62rem;
+  margin-inline: auto;
+  margin-block-start: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.seo-guide-card {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 50%, var(--surface));
+}
+
+.seo-guide-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--ink-secondary);
+  font-size: 0.9375rem;
+}
+
+.seo-section-head {
+  text-align: center;
+  margin-block-end: 1rem;
+}
+
+.seo-section-head h2 {
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+  font-weight: 800;
+  margin-block-end: 0.25rem;
+}
+
+.seo-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 0.875rem;
+}
+
+.seo-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.125rem;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.seo-tool-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.seo-tool-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.seo-tool-icon {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-block-end: 0.25rem;
+}
+
+.seo-tool-card.active .seo-tool-icon {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.seo-tool-title {
+  font-size: 0.975rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.faq-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.faq-list details.disclosure {
+  margin-block-start: 0.625rem;
+}
+
+.faq-list details.disclosure:first-child {
+  margin-block-start: 0;
+}
+
+.faq-answer {
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1650,6 +2055,10 @@ dialog.compare-dialog::backdrop {
   .compare-bar,
   .hub-box,
   .copy,
+  .btn-whatsapp,
+  .confidence-actions,
+  .seo-landing,
+  .footer-seo-links,
   .site-footer {
     display: none !important;
   }

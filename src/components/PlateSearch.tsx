@@ -9,6 +9,8 @@ interface PlateSearchProps {
   loading: boolean;
   currentPlate?: string;
   recentPlates: string[];
+  titleOverride?: string;
+  descOverride?: string;
   onSearch: (plateDigits: string) => void;
   onClearRecent: () => void;
 }
@@ -26,6 +28,8 @@ export function PlateSearch({
   loading,
   currentPlate,
   recentPlates,
+  titleOverride,
+  descOverride,
   onSearch,
   onClearRecent,
 }: PlateSearchProps) {
@@ -125,12 +129,15 @@ export function PlateSearch({
 
   const describedBy = showError ? `${hintId} ${errorId}` : hintId;
 
+  const headingText = titleOverride ?? t.heroTitle;
+  const descText = descOverride ?? t.heroDesc;
+
   return (
-    <section className={`search-hero ${compact ? 'compact' : ''}`} aria-label={t.heroTitle}>
+    <section className={`search-hero ${compact ? 'compact' : ''}`} aria-label={headingText}>
       {!compact && (
         <>
-          <h1 className="hero-title">{t.heroTitle}</h1>
-          <p className="hero-desc">{t.heroDesc}</p>
+          <h1 className="hero-title">{headingText}</h1>
+          <p className="hero-desc">{descText}</p>
         </>
       )}
 

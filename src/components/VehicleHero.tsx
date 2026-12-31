@@ -5,22 +5,26 @@ import {
   ShieldAlert,
   Ban,
   AlertTriangle,
+  MessageCircle,
 } from 'lucide-react';
 import type { VehicleReport } from '../api/types';
 import { getColorHex, translateGovValue } from '../i18n/translations';
 import type { Lang, Translations } from '../i18n/translations';
+import type { BuyerConfidenceScore } from '../utils/buyerScore';
 import { formatCkanDate, formatYearMonth } from '../utils/plate';
+import { buildShareSummary, buildShareUrl, buildWhatsAppUrl } from '../utils/shareReport';
 import { CopyButton } from './CopyButton';
 
 interface VehicleHeroProps {
   report: VehicleReport;
+  buyerScore: BuyerConfidenceScore;
   t: Translations;
   lang: Lang;
   isPinned: boolean;
   onTogglePin: () => void;
 }
 
-export function VehicleHero({ report, t, lang, isPinned, onTogglePin }: VehicleHeroProps) {
+export function VehicleHero({ report, buyerScore, t, lang, isPinned, onTogglePin }: VehicleHeroProps) {
   const { vehicle, testStatus, recalls, ownership, mileageAnalysis, disabledPermit } = report;
 
   const makeModel = [vehicle.tozeret_nm, vehicle.kinuy_mishari || vehicle.degem_nm]
@@ -33,7 +37,8 @@ export function VehicleHero({ report, t, lang, isPinned, onTogglePin }: VehicleH
       ? t.statusActive
       : t.statusInactive;
 
-  const shareUrl = `${window.location.origin}${window.location.pathname}?plate=${report.plateDigits}`;
+  const shareUrl = buildShareUrl(report.plateDigits, window.location.origin);
+  const waHref = buildWhatsAppUrl(buildShareSummary(report, buyerScore, lang, shareUrl));
 
   const testTone =
     testStatus.state === 'valid'
@@ -113,6 +118,22 @@ export function VehicleHero({ report, t, lang, isPinned, onTogglePin }: VehicleH
         </div>
 
         <div className="hero-actions">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-whatsapp"
+          >
+            <MessageCircle size={16} aria-hidden="true" />
+            <span>{t.shareWhatsApp}</span>
+          </a>
+          <CopyButton
+            text={shareUrl}
+            ariaLabel={t.copyShareLink}
+            copiedLabel={t.copied}
+            failedLabel={t.copyFailed}
+            label={t.copyLink}
+          />
           <button
             type="button"
             className={`btn-secondary ${isPinned ? 'active' : ''}`}
@@ -121,13 +142,6 @@ export function VehicleHero({ report, t, lang, isPinned, onTogglePin }: VehicleH
             <Scale size={16} aria-hidden="true" />
             <span>{isPinned ? t.pinned : t.pinCompare}</span>
           </button>
-          <CopyButton
-            text={shareUrl}
-            ariaLabel={t.copyShareLink}
-            copiedLabel={t.copied}
-            failedLabel={t.copyFailed}
-            label={t.shareLink}
-          />
           <button type="button" className="btn-secondary" onClick={() => window.print()}>
             <Printer size={16} aria-hidden="true" />
             <span>{t.printReport}</span>

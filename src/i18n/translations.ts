@@ -212,6 +212,26 @@ export interface Translations {
   collapseAll: string;
   footerNote: string;
   compareMetric: string;
+  shareWhatsApp: string;
+  shareVerdictWhatsApp: string;
+  copyLink: string;
+  buyerScoreTitle: string;
+  buyerScoreGood: string;
+  buyerScoreCaution: string;
+  buyerScoreRisk: string;
+  buyerScoreRedFlags: string;
+  buyerScoreWarnings: string;
+  buyerScorePositives: string;
+  buyerScoreNotes: string;
+  buyerScoreDisclaimer: string;
+  buyerScoreCheckHub: string;
+  buyerScoreAriaLabel: string;
+  seoToolsHeading: string;
+  seoToolsSub: string;
+  seoFaqHeading: string;
+  seoAllToolsBack: string;
+  seoTrySample: string;
+  footerLinksLabel: string;
   registryLabels: Record<RegistrySource, string>;
   featureLabels: {
     abs: string;
@@ -451,6 +471,27 @@ const HE: Translations = {
   collapseAll: 'כווץ הכל',
   footerNote: 'לוחית — אפליקציית קוד פתוח המבוססת על המאגרים הפתוחים של ממשלת ישראל (data.gov.il).',
   compareMetric: 'מדד',
+  shareWhatsApp: 'שתף בוואטסאפ',
+  shareVerdictWhatsApp: 'שלח סיכום בוואטסאפ',
+  copyLink: 'העתק קישור',
+  buyerScoreTitle: 'ציון ביטחון לקונה (ניתוח אוטומטי)',
+  buyerScoreGood: 'נתונים נקיים',
+  buyerScoreCaution: 'דורש בדיקה',
+  buyerScoreRisk: 'סיכון גבוה',
+  buyerScoreRedFlags: 'דגלים אדומים',
+  buyerScoreWarnings: 'נקודות לבדיקה',
+  buyerScorePositives: 'נקודות חיוביות',
+  buyerScoreNotes: 'הערות נוספות',
+  buyerScoreDisclaimer:
+    'הציון מבוסס על מאגרי data.gov.il בלבד ואינו כולל עבר ביטוחי, שעבודים או מצב מכני — מומלץ להשלים בדיקה ב-INFOCAR וברשם המשכונות.',
+  buyerScoreCheckHub: 'לבדיקות ביטוח ושעבודים',
+  buyerScoreAriaLabel: 'ציון ביטחון לקונה מתוך 100',
+  seoToolsHeading: 'כל בדיקות הרכב בחינם במקום אחד',
+  seoToolsSub: 'בחרו בדיקה ממוקדת או הזינו מספר רישוי למעלה לקבלת דוח מלא מ-19 מאגרי משרד התחבורה.',
+  seoFaqHeading: 'שאלות נפוצות על בדיקת רכב לפי מספר רישוי',
+  seoAllToolsBack: 'חזרה לבדיקה המלאה',
+  seoTrySample: 'נסו דוגמה מאומתת:',
+  footerLinksLabel: 'קישורים מהירים לבדיקות רכב',
   registryLabels: {
     activePrivate: 'פרטי / מסחרי פעיל',
     heavyTruck: 'רכב כבד / מעל 3.5 טון',
@@ -699,6 +740,27 @@ const EN: Translations = {
   collapseAll: 'Collapse all',
   footerNote: 'Luchit — Open-source app powered by official Israeli government open data (data.gov.il).',
   compareMetric: 'Metric',
+  shareWhatsApp: 'Share on WhatsApp',
+  shareVerdictWhatsApp: 'Send summary via WhatsApp',
+  copyLink: 'Copy link',
+  buyerScoreTitle: 'Buyer Confidence Score (Automated Check)',
+  buyerScoreGood: 'Clean Records',
+  buyerScoreCaution: 'Review Carefully',
+  buyerScoreRisk: 'High Risk',
+  buyerScoreRedFlags: 'Red Flags',
+  buyerScoreWarnings: 'Items to Check',
+  buyerScorePositives: 'Positive Signals',
+  buyerScoreNotes: 'Additional Notes',
+  buyerScoreDisclaimer:
+    'Score reflects open data.gov.il records only and excludes insurance claims, liens, and mechanical condition — finish checks on INFOCAR & Liens Registry.',
+  buyerScoreCheckHub: 'Insurance & Liens Checks',
+  buyerScoreAriaLabel: 'Buyer confidence score out of 100',
+  seoToolsHeading: 'All Free Israeli Vehicle Checks in One Place',
+  seoToolsSub: 'Pick a focused check or enter a license plate above for a full 19-dataset MoT report.',
+  seoFaqHeading: 'Frequently Asked Questions About License Plate Checks',
+  seoAllToolsBack: 'Back to full check',
+  seoTrySample: 'Try verified sample:',
+  footerLinksLabel: 'Quick links to vehicle checks',
   registryLabels: {
     activePrivate: 'Active Private / Commercial',
     heavyTruck: 'Heavy Truck (>3.5t)',

@@ -1,13 +1,17 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertTriangle, CarFront, Loader2, SearchX } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AlertTriangle, Loader2, SearchX } from 'lucide-react';
 import { lookupVehicleByPlate } from './api/govClient';
 import type { VehicleReport } from './api/types';
+import { SEO_ROUTES, getSeoRoute, resolveSeoRoute } from './data/seoContent';
+import type { SeoRouteKey } from './data/seoContent';
 import { TRANSLATIONS } from './i18n/translations';
 import type { Lang } from './i18n/translations';
+import { evaluateBuyerConfidence } from './utils/buyerScore';
 import { isValidPlate, sanitizePlate } from './utils/plate';
 import { Header } from './components/Header';
 import { PlateSearch } from './components/PlateSearch';
 import { VehicleHero } from './components/VehicleHero';
+import { BuyerConfidenceCard } from './components/BuyerConfidenceCard';
 import { SpecsSection } from './components/SpecsSection';
 import { SafetySection } from './components/SafetySection';
 import { HistorySection } from './components/HistorySection';
@@ -17,6 +21,7 @@ import { VinSection } from './components/VinSection';
 import { CompareBar } from './components/CompareBar';
 import { CompareModal } from './components/CompareModal';
 import { SourcesAccordion } from './components/SourcesAccordion';
+import { SeoLandingContent } from './components/SeoLandingContent';
 
 const RECENT_KEY = 'luchit_recent_plates';
 const THEME_KEY = 'luchit_theme';
@@ -57,6 +62,9 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(loadInitialLang);
   const [theme, setTheme] = useState<'light' | 'dark'>(loadInitialTheme);
   const [recentPlates, setRecentPlates] = useState<string[]>(loadRecent);
+  const [activeRoute, setActiveRoute] = useState<SeoRouteKey>(() =>
+    resolveSeoRoute(window.location.pathname)
+  );
 
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<VehicleReport | null>(null);
@@ -69,6 +77,12 @@ export default function App() {
 
   const abortRef = useRef<AbortController | null>(null);
   const t = TRANSLATIONS[lang];
+  const currentRouteMeta = getSeoRoute(activeRoute);
+
+  const buyerScore = useMemo(
+    () => (report ? evaluateBuyerConfidence(report) : null),
+    [report]
+  );
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -88,6 +102,20 @@ export default function App() {
       // ignore
     }
   }, [theme]);
+
+  useEffect(() => {
+    if (report) {
+      const makeModel = [
+        report.vehicle.tozeret_nm,
+        report.vehicle.kinuy_mishari || report.vehicle.degem_nm,
+      ]
+        .filter(Boolean)
+        .join(' ');
+      document.title = `${report.plateFormatted}${makeModel ? ` — ${makeModel}` : ''} | ${t.appName}`;
+    } else {
+      document.title = lang === 'he' ? currentRouteMeta.titleHe : currentRouteMeta.titleEn;
+    }
+  }, [report, lang, currentRouteMeta, t.appName]);
 
   const runSearch = useCallback(async (rawDigits: string) => {
     const digits = sanitizePlate(rawDigits);
@@ -142,21 +170,46 @@ export default function App() {
     if (initialPlate && isValidPlate(initialPlate)) {
       void runSearch(initialPlate);
     }
+
+    function handlePopState() {
+      const nextRoute = resolveSeoRoute(window.location.pathname);
+      setActiveRoute(nextRoute);
+      const nextParams = new URLSearchParams(window.location.search);
+      const nextPlate = nextParams.get('plate');
+      if (nextPlate && isValidPlate(nextPlate)) {
+        void runSearch(nextPlate);
+      } else {
+        abortRef.current?.abort();
+        setLoading(false);
+        setReport(null);
+        setNotFoundPlate(null);
+        setErrorMsg(null);
+        setLastSearchedPlate('');
+      }
+    }
+
+    window.addEventListener('popstate', handlePopState);
     return () => {
+      window.removeEventListener('popstate', handlePopState);
       abortRef.current?.abort();
     };
   }, [runSearch]);
 
-  function handleResetHome() {
+  function navigateRoute(routeKey: SeoRouteKey) {
+    const target = getSeoRoute(routeKey);
     abortRef.current?.abort();
     setLoading(false);
     setReport(null);
     setNotFoundPlate(null);
     setErrorMsg(null);
     setLastSearchedPlate('');
-    const url = new URL(window.location.href);
-    url.searchParams.delete('plate');
-    window.history.replaceState({}, '', url.toString());
+    setActiveRoute(routeKey);
+    window.history.pushState({}, '', target.path);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleResetHome() {
+    navigateRoute('home');
   }
 
   function handleClearRecent() {
@@ -208,6 +261,8 @@ export default function App() {
           loading={loading}
           currentPlate={lastSearchedPlate || undefined}
           recentPlates={recentPlates}
+          titleOverride={lang === 'he' ? currentRouteMeta.h1He : currentRouteMeta.h1En}
+          descOverride={lang === 'he' ? currentRouteMeta.descHe : currentRouteMeta.descEn}
           onSearch={runSearch}
           onClearRecent={handleClearRecent}
         />
@@ -254,50 +309,26 @@ export default function App() {
         )}
 
         {!loading && !report && !notFoundPlate && !errorMsg && (
-          <div className="signals-grid" style={{ maxInlineSize: '58rem', marginInline: 'auto', marginBlockStart: '2rem' }}>
-            <div className="card" style={{ padding: '1.125rem' }}>
-              <CarFront size={20} style={{ color: 'var(--accent)', marginBlockEnd: '0.5rem' }} aria-hidden="true" />
-              <h2 style={{ fontSize: '0.95rem', fontWeight: 700, marginBlockEnd: '0.25rem' }}>
-                {lang === 'he' ? '8 מאגרי רישוי פעילים והיסטוריים' : '8 Vehicle Registries'}
-              </h2>
-              <p className="signal-sub">
-                {lang === 'he'
-                  ? 'פרטי, מסחרי, דו-גלגלי, כבד, ציבורי, יבוא אישי, לא פעיל וביטול סופי.'
-                  : 'Private, commercial, motorcycles, heavy trucks, public fleet, personal imports, inactive, and scrapped.'}
-              </p>
-            </div>
-            <div className="card" style={{ padding: '1.125rem' }}>
-              <strong style={{ display: 'block', fontSize: '0.95rem', marginBlockEnd: '0.25rem', color: 'var(--accent)' }}>
-                {lang === 'he' ? 'אגרת רישוי 2026 + ביטוח' : '2026 Fee + Insurance Intel'}
-              </strong>
-              <p className="signal-sub">
-                {lang === 'he'
-                  ? 'חישוב רשמי לפי קבוצת מחיר וגיל, מחירון יבואן, הנחות בטיחות וקישורים למרכזי הבדיקה.'
-                  : 'Official April 2026 license fee calculation, original MSRP, ADAS discounts & official portals.'}
-              </p>
-            </div>
-            <div className="card" style={{ padding: '1.125rem' }}>
-              <strong style={{ display: 'block', fontSize: '0.95rem', marginBlockEnd: '0.25rem', color: 'var(--accent)' }}>
-                {lang === 'he' ? 'ק״מ, ידיים, ריקולים ו-VIN' : 'Mileage, Hands, Recalls & VIN'}
-              </strong>
-              <p className="signal-sub">
-                {lang === 'he'
-                  ? 'ציר זמן בעלויות (ללא ספירת סוחר), קילומטראז׳ מול ממוצע ארצי, ריקולים פתוחים ופענוח שלדה.'
-                  : 'Ownership timeline excluding dealers, km/yr benchmark, open safety recalls & VIN decoding.'}
-              </p>
-            </div>
-          </div>
+          <SeoLandingContent
+            activeRoute={activeRoute}
+            lang={lang}
+            t={t}
+            onNavigateRoute={navigateRoute}
+            onTryPlate={runSearch}
+          />
         )}
 
-        {!loading && report && (
+        {!loading && report && buyerScore && (
           <div className="report-stack">
             <VehicleHero
               report={report}
+              buyerScore={buyerScore}
               t={t}
               lang={lang}
               isPinned={isCurrentPinned}
               onTogglePin={() => handleTogglePin(report)}
             />
+            <BuyerConfidenceCard report={report} buyerScore={buyerScore} t={t} lang={lang} />
             <RecallsSection report={report} t={t} />
             <InsuranceAndCostsSection report={report} t={t} lang={lang} />
             <HistorySection report={report} t={t} lang={lang} />
@@ -330,7 +361,24 @@ export default function App() {
       />
 
       <footer className="site-footer">
-        <div className="container">{t.footerNote}</div>
+        <div className="container">
+          <nav className="footer-seo-links" aria-label={t.footerLinksLabel}>
+            {SEO_ROUTES.map((route) => (
+              <a
+                key={route.key}
+                href={route.path}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigateRoute(route.key);
+                }}
+              >
+                {lang === 'he' ? route.cardTitleHe : route.cardTitleEn}
+              </a>
+            ))}
+          </nav>
+          <p>{t.footerNote}</p>
+        </div>
       </footer>
     </div>
   );
